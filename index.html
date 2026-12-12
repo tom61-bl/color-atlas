@@ -4,16 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>色彩志 · Color Atlas | Visual Atlas 02</title>
-<meta name="description" content="色彩志（Visual Atlas 02）：用交互实验拆解加色减色、OKLCH 感知亮度、色轮配色上墙、情绪心理、中国传统色与名画用色。">
+<meta name="description" content="色彩志（Visual Atlas 02）：独立印刷刊物式互动色彩实验室，拆解加色减色、OKLCH 感知亮度、60-30-10 上墙、情绪心理、中国传统色与名画用色。">
 <meta property="og:title" content="色彩志 · Color Atlas | Visual Atlas 02">
 <meta property="og:description" content="为什么 HSL 亮度 50% 的黄色白字会翻车？打开即玩的互动色彩实验室。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c83e2b'/%3E%3Cstop offset='0.5' stop-color='%23e9b84a'/%3E%3Cstop offset='1' stop-color='%231d4e68'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='6' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c83e2b'/%3E%3Cstop offset='0.5' stop-color='%23e9b84a'/%3E%3Cstop offset='1' stop-color='%23162620'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='6' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Long+Cang&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+<!-- FIXED SUBTLE SVG PAPER GRAIN OVERLAY -->
+<svg class="zine-grain" aria-hidden="true" focusable="false">
+  <filter id="zinePaperGrain">
+    <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch" />
+  </filter>
+  <rect width="100%" height="100%" filter="url(#zinePaperGrain)" />
+</svg>
 
 <!-- UNIFIED 5-PART SERIES BAR + CHAPTER NAV -->
 <header class="site-header">
@@ -31,30 +39,40 @@
   </div>
   <nav class="chapter-nav" aria-label="本章导航">
     <div class="nav-inner">
-      <a href="#cover" class="nav-logo">色彩志</a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">章节</button>
+      <a href="#cover" class="nav-logo">色彩志 <span class="nav-logo-en">Color Atlas</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">目录</button>
       <div class="nav-links" id="navLinks">
         <a href="#what" data-nav="what">01 光与墨</a>
-        <a href="#hsl" data-nav="hsl">02 OKLCH 翻车现场</a>
+        <a href="#hsl" data-nav="hsl">02 OKLCH 实验室</a>
         <a href="#wheel" data-nav="wheel">03 配色上墙</a>
         <a href="#emotion" data-nav="emotion">04 情绪</a>
         <a href="#traditional" data-nav="traditional">05 传统色</a>
-        <a href="#cases" data-nav="cases">06 名画拆解</a>
+        <a href="#cases" data-nav="cases">06 名画</a>
+        <a href="#archive" data-nav="archive">07 行动档案</a>
       </div>
     </div>
   </nav>
 </header>
 
-<!-- 00 COVER -->
-<section id="cover">
+<!-- 00 COVER SPREAD -->
+<section id="cover" class="spread-dark">
+  <div class="bleed-glyph bleed-cover" aria-hidden="true">02 色</div>
   <div class="section-inner">
-    <div class="cover-issue">VISUAL ATLAS · ISSUE 02</div>
-    <h1 class="section-title">色彩志</h1>
+    <div class="cover-issue">VISUAL ATLAS · ISSUE 02 · CHROMATIC MONOGRAPH</div>
+    <h1 class="section-title">色彩志 <span class="title-italic">Color Atlas</span></h1>
     <p class="cover-lead">
       屏幕调色看着挺亮，打印出来脏成一团；同样 50% 亮度的按钮，蓝底白字清晰，黄底白字直接报废。<br>
       六组实时色度实验，把配色从玄学变成眼睛和数学都服气的直觉。
     </p>
-    <div class="cover-wheel" aria-hidden="true"></div>
+    <div class="cover-stage">
+      <div class="cover-wheel" aria-hidden="true"></div>
+      <aside class="marginalia marginalia-light cover-note" aria-label="编者批注">
+        <svg class="hand-arrow" viewBox="0 0 64 28" aria-hidden="true">
+          <path d="M4 22 C 22 4, 42 4, 58 14 M50 7 L59 14 L49 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>别信色板里的数字，先看视网膜吃进多少光。</span>
+      </aside>
+    </div>
     <div class="cover-actions">
       <a href="#oklch-lab" class="btn-primary">直奔 OKLCH 翻车现场</a>
       <a href="#wall-lab" class="btn-ghost">试玩配色一键上墙</a>
@@ -63,24 +81,37 @@
   <div class="cover-scroll" aria-hidden="true">向下翻页 ↓</div>
 </section>
 
-<!-- 01 WHAT IS COLOR -->
-<section id="what">
+<!-- 01 WHAT IS COLOR (WARM ARCHIVAL PAPER SPREAD) -->
+<section id="what" class="spread-paper">
+  <div class="bleed-glyph" aria-hidden="true">01 光</div>
   <div class="section-inner">
-    <div class="reveal">
-      <div class="section-num">CHAPTER 01</div>
-      <h2 class="section-title">为什么屏幕越叠越亮，油墨越叠越黑</h2>
-      <div class="section-subtitle">Additive RGB vs Subtractive CMY</div>
-      <p class="section-desc">
-        物体本身没有颜色，颜色是特定波长的光撞进视网膜后，大脑翻译出的信号。
-        屏幕主动发光，红绿蓝三束光叠在一起走向纯白；纸张只负责反射，青品黄油墨每多盖一层就多吃掉一段光谱，叠到最后发黑发脏。
-      </p>
+    <div class="spread-head reveal">
+      <div>
+        <div class="section-num">CHAPTER 01</div>
+        <h2 class="section-title">为什么屏幕越叠越亮，油墨越叠越黑</h2>
+        <div class="section-subtitle">Additive RGB vs Subtractive CMY</div>
+        <p class="section-desc">
+          物体本身没有颜色，颜色是特定波长的光撞进视网膜后，大脑翻译出的信号。
+          屏幕主动发光，红绿蓝三束光叠在一起走向纯白；纸张只负责反射，青品黄油墨每多盖一层就多吃掉一段光谱，叠到最后发黑发脏。
+        </p>
+      </div>
+      <aside class="marginalia" aria-label="编者手记">
+        <svg class="hand-arrow" viewBox="0 0 56 26" aria-hidden="true">
+          <path d="M50 6 C 32 4, 18 10, 6 22 M14 21 L5 23 L8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>印刷打样发灰？多半是拿发光屏幕的霓虹色直接送印。</span>
+      </aside>
     </div>
+
     <div class="mixer-container reveal">
-      <div class="mixer-preview" id="rgbPreview">
-        <div class="mixer-readout">
-          <span class="mixer-preview-val" id="rgbHex">#808080</span>
-          <span class="mixer-preview-sub" id="rgbLuma">CIE L* 53.6</span>
+      <div class="specimen-frame tilt-left">
+        <div class="mixer-preview" id="rgbPreview">
+          <div class="mixer-readout">
+            <span class="mixer-preview-val" id="rgbHex">#808080</span>
+            <span class="mixer-preview-sub" id="rgbLuma">CIE L* 53.6</span>
+          </div>
         </div>
+        <div class="specimen-caption">FIG 1.1 · D65 屏幕加色样本</div>
       </div>
       <div>
         <div class="lab-kicker">屏幕加色 · RGB 发光</div>
@@ -103,11 +134,14 @@
     </div>
 
     <div class="mixer-container reveal" style="margin-top:56px;">
-      <div class="mixer-preview" id="cmyPreview">
-        <div class="mixer-readout">
-          <span class="mixer-preview-val" id="cmyHex">#FFFFFF</span>
-          <span class="mixer-preview-sub" id="cmyLuma">CIE L* 100.0</span>
+      <div class="specimen-frame tilt-right">
+        <div class="mixer-preview" id="cmyPreview">
+          <div class="mixer-readout">
+            <span class="mixer-preview-val" id="cmyHex">#FFFFFF</span>
+            <span class="mixer-preview-sub" id="cmyLuma">CIE L* 100.0</span>
+          </div>
         </div>
+        <div class="specimen-caption">FIG 1.2 · 油墨吸光反演样本</div>
       </div>
       <div>
         <div class="lab-kicker">印刷减色模拟 · CMY 吸光</div>
@@ -132,17 +166,26 @@
   </div>
 </section>
 
-<!-- 02 OKLCH VS HSL + THREE ELEMENTS -->
-<section id="hsl" class="section-alt">
+<!-- 02 OKLCH VS HSL (DEEP PINE IMMERSIVE LAB SPREAD) -->
+<section id="hsl" class="spread-pine">
+  <div class="bleed-glyph bleed-dark" aria-hidden="true">02 色</div>
   <div class="section-inner">
-    <div class="reveal">
-      <div class="section-num">CHAPTER 02</div>
-      <h2 class="section-title">同样的亮度值，为什么黄色刺眼、蓝色发黑</h2>
-      <div class="section-subtitle">Perceptual Lightness · OKLCH vs HSL</div>
-      <p class="section-desc">
-        设计师做多色标签或按钮时最常踩的坑：把红、黄、绿、蓝、紫全设成 HSL 亮度 50%，以为视觉一样重。
-        人眼视锥细胞对黄绿光极度敏感、对蓝光迟钝，导致 HSL 的数值亮度完全骗人。下面直接看翻车现场。
-      </p>
+    <div class="spread-head reveal">
+      <div>
+        <div class="section-num">CHAPTER 02</div>
+        <h2 class="section-title">同样的亮度值，为什么黄色刺眼、蓝色发黑</h2>
+        <div class="section-subtitle">Perceptual Lightness · OKLCH vs HSL</div>
+        <p class="section-desc">
+          做多色标签或状态按钮时最常踩的坑：把红、黄、绿、蓝、紫全设成 HSL 亮度 50%，以为视觉一样重。
+          人眼视锥细胞对黄绿光极度敏感、对蓝光迟钝，导致 HSL 的数值亮度完全骗人。下面直接看翻车现场。
+        </p>
+      </div>
+      <aside class="marginalia marginalia-light" aria-label="编者手记">
+        <svg class="hand-arrow" viewBox="0 0 56 26" aria-hidden="true">
+          <path d="M6 6 C 24 4, 38 10, 50 22 M42 21 L51 23 L48 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>点一下「去色验真」，HSL 的谎言立刻原形毕露！</span>
+      </aside>
     </div>
 
     <!-- HERO LAB 1: OKLCH VS HSL PERCEPTUAL CRASH -->
@@ -165,7 +208,7 @@
       </div>
 
       <div class="delta-banner" id="oklchDeltaBanner">
-        <span class="delta-badge is-fail" id="oklchDeltaBadge">明暗极差 ΔL* = 53.0</span>
+        <span class="delta-badge is-fail" id="oklchDeltaBadge">明暗极差 ΔL* = 52.9</span>
         <span class="delta-note" id="oklchDeltaNote">5 个色块标称亮度完全一致，人眼实际看到的是从强光到深暗的断层。</span>
       </div>
 
@@ -193,7 +236,7 @@
     </div>
 
     <!-- COMPACT HSL SANDBOX -->
-    <div class="hsl-container reveal" style="margin-top:48px;">
+    <div class="hsl-container reveal" style="margin-top:44px;">
       <div>
         <div class="hsl-bigcolor" id="hslPreview">
           <span class="hsl-sample-text" id="hslSampleText">Aa 白字可读性实时检测</span>
@@ -226,17 +269,26 @@
   </div>
 </section>
 
-<!-- 03 COLOR WHEEL + LIVE WALL PREVIEW -->
-<section id="wheel">
+<!-- 03 COLOR WHEEL + LIVE WALL PREVIEW (WARM ARCHIVAL PAPER SPREAD) -->
+<section id="wheel" class="spread-paper">
+  <div class="bleed-glyph" aria-hidden="true">03 墙</div>
   <div class="section-inner">
-    <div class="reveal">
-      <div class="section-num">CHAPTER 03</div>
-      <h2 class="section-title">色板看着挺高级，上墙就变土？</h2>
-      <div class="section-subtitle">Color Wheel &amp; Live 60-30-10 Wall</div>
-      <p class="section-desc">
-        五块等大的色卡摆在一起总能凑合，真正决定生死的是面积比例与真实载体。
-        在色轮里选好基色，下面直接把 60% 底色、30% 辅色、10% 点缀色铺到海报、咖啡杯和手机界面上验货。
-      </p>
+    <div class="spread-head reveal">
+      <div>
+        <div class="section-num">CHAPTER 03</div>
+        <h2 class="section-title">色板看着挺高级，上墙就变土？</h2>
+        <div class="section-subtitle">Color Wheel &amp; Live 60-30-10 Wall</div>
+        <p class="section-desc">
+          五块等大的色卡摆在一起总能凑合，真正决定生死的是面积比例与真实载体。
+          在色轮里选好基色，下面直接把 60% 底色、30% 辅色、10% 点缀色铺到海报、咖啡杯和手机界面上验货。
+        </p>
+      </div>
+      <aside class="marginalia" aria-label="编者手记">
+        <svg class="hand-arrow" viewBox="0 0 56 26" aria-hidden="true">
+          <path d="M50 6 C 32 4, 18 10, 6 22 M14 21 L5 23 L8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>60-30-10 的秘密：让 10% 的亮色独自抢戏。</span>
+      </aside>
     </div>
 
     <div class="wheel-container reveal">
@@ -285,7 +337,7 @@
       <div class="wall-contrast-strip" id="wallContrastStrip">
         <span class="contrast-pill" id="wallContrastMain">正文对比 WCAG 12.4:1 · AAA</span>
         <span class="contrast-pill" id="wallContrastBtn">按钮对比 WCAG 5.2:1 · AA</span>
-        <span class="contrast-pill" id="wallHexSummary">#F4F4F0 / #2C5F7A / #D96B43</span>
+        <span class="contrast-pill" id="wallHexSummary">#F5F1E8 / #244B66 / #C83E2B</span>
       </div>
 
       <div class="wall-carriers" id="wallCarriers">
@@ -318,18 +370,13 @@
           <div class="mockup-coffee" aria-label="精品咖啡杯实时预览">
             <svg class="coffee-svg" viewBox="0 0 220 250" role="img" aria-label="咖啡杯包装配色预览">
               <ellipse cx="110" cy="232" rx="56" ry="9" fill="rgba(20,20,22,0.14)" />
-              <!-- Lid -->
               <path d="M52 54 C52 44, 168 44, 168 54 L173 66 L47 66 Z" fill="#FAFAFA" stroke="rgba(20,20,22,0.18)" stroke-width="1.5" />
               <rect x="44" y="64" width="132" height="12" rx="4" fill="#F2F2EE" stroke="rgba(20,20,22,0.18)" stroke-width="1.5" />
-              <!-- Cup body (60%) -->
               <path d="M56 76 L164 76 L149 224 C148 229, 72 229, 71 224 Z" fill="var(--wall-60)" stroke="rgba(20,20,22,0.16)" stroke-width="1.5" />
-              <!-- Sleeve (30%) -->
               <path d="M59 112 L161 112 L154 184 L66 184 Z" fill="var(--wall-30)" />
-              <!-- Accent seal (10%) -->
               <circle cx="110" cy="144" r="18" fill="var(--wall-10)" />
-              <text x="110" y="149" text-anchor="middle" font-size="11" font-weight="700" font-family="Space Grotesk, sans-serif" fill="var(--wall-on-10)">02</text>
+              <text x="110" y="149" text-anchor="middle" font-size="11" font-weight="700" font-family="Syne, sans-serif" fill="var(--wall-on-10)">02</text>
               <text x="110" y="175" text-anchor="middle" font-size="8.5" letter-spacing="1.6" font-family="JetBrains Mono, monospace" fill="var(--wall-on-30)">ATLAS ROAST</text>
-              <!-- Cup highlight -->
               <path d="M68 82 L78 218" stroke="rgba(255,255,255,0.28)" stroke-width="4" stroke-linecap="round" />
             </svg>
           </div>
@@ -363,8 +410,9 @@
   </div>
 </section>
 
-<!-- 04 EMOTION -->
-<section id="emotion" class="section-alt">
+<!-- 04 EMOTION (WARM SAND PAPER SPREAD) -->
+<section id="emotion" class="spread-sand">
+  <div class="bleed-glyph" aria-hidden="true">04 情</div>
   <div class="section-inner">
     <div class="reveal">
       <div class="section-num">CHAPTER 04</div>
@@ -395,24 +443,34 @@
   </div>
 </section>
 
-<!-- 05 TRADITIONAL -->
-<section id="traditional">
+<!-- 05 TRADITIONAL (ARCHIVAL PAPER SPREAD) -->
+<section id="traditional" class="spread-paper">
+  <div class="bleed-glyph" aria-hidden="true">05 朱</div>
   <div class="section-inner">
-    <div class="reveal">
-      <div class="section-num">CHAPTER 05</div>
-      <h2 class="section-title">中国传统色：用矿物与节气命名</h2>
-      <div class="section-subtitle">Traditional Chinese Colors</div>
-      <p class="section-desc">
-        古人给颜色起名靠实物出处：硫化汞磨出朱砂，蓝铜矿研出石青，海藤树脂凝成藤黄。
-        点击色卡复制色值，或直接点「送去上墙」看古色怎么撑起现代海报和界面。
-      </p>
+    <div class="spread-head reveal">
+      <div>
+        <div class="section-num">CHAPTER 05</div>
+        <h2 class="section-title">中国传统色：用矿物与节气命名</h2>
+        <div class="section-subtitle">Traditional Chinese Colors</div>
+        <p class="section-desc">
+          古人给颜色起名靠实物出处：硫化汞磨出朱砂，蓝铜矿研出石青，海藤树脂凝成藤黄。
+          点击色卡复制色值，或直接点「送去上墙」看古色怎么撑起现代海报和界面。
+        </p>
+      </div>
+      <aside class="marginalia" aria-label="编者手记">
+        <svg class="hand-arrow" viewBox="0 0 56 26" aria-hidden="true">
+          <path d="M50 6 C 32 4, 18 10, 6 22 M14 21 L5 23 L8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>试试把「蟹壳青」送去上墙，配浅纸底高级得离谱。</span>
+      </aside>
     </div>
     <div class="traditional-grid reveal" id="traditionalGrid"></div>
   </div>
 </section>
 
-<!-- 06 CASE STUDIES -->
-<section id="cases" class="section-alt">
+<!-- 06 CASE STUDIES (DEEP GALLERY CHARCOAL SPREAD) -->
+<section id="cases" class="spread-charcoal">
+  <div class="bleed-glyph bleed-dark" aria-hidden="true">06 画</div>
   <div class="section-inner">
     <div class="reveal">
       <div class="section-num">CHAPTER 06</div>
@@ -423,6 +481,40 @@
       </p>
     </div>
     <div class="case-grid reveal" id="caseGrid"></div>
+  </div>
+</section>
+
+<!-- 07 ZINE ACTION ARCHIVE (LOCALSTORAGE PERSISTED) -->
+<section id="archive" class="spread-paper">
+  <div class="bleed-glyph" aria-hidden="true">07 档</div>
+  <div class="section-inner">
+    <div class="spread-head reveal">
+      <div>
+        <div class="section-num">CHAPTER 07 · ZINE ACTION ARCHIVE</div>
+        <h2 class="section-title">行动档案馆：带走六条配色肌肉记忆</h2>
+        <div class="section-subtitle">Personal Color Field Checklist</div>
+        <p class="section-desc">
+          看完不动手，明天做图照样踩回 HSL 的坑。勾选你在真实项目里落地过的动作，进度自动保存在本地浏览器。
+        </p>
+      </div>
+      <aside class="marginalia" aria-label="编者手记">
+        <svg class="hand-arrow" viewBox="0 0 56 26" aria-hidden="true">
+          <path d="M50 6 C 32 4, 18 10, 6 22 M14 21 L5 23 L8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>勾满 6 条，你的色感已经甩开默认色板三条街。</span>
+      </aside>
+    </div>
+
+    <div class="archive-sheet reveal">
+      <div class="archive-sheet-head">
+        <div class="archive-progress-wrap">
+          <span class="archive-stamp" id="archiveCount">0 / 6 已归档</span>
+          <div class="archive-bar" aria-hidden="true"><span class="archive-bar-fill" id="archiveBarFill"></span></div>
+        </div>
+        <button type="button" class="btn-wall-ctrl" id="archiveResetBtn">清空档案</button>
+      </div>
+      <ul class="archive-list" id="actionArchiveList" aria-label="配色行动清单"></ul>
+    </div>
   </div>
 </section>
 

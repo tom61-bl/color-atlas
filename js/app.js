@@ -309,7 +309,7 @@
     }
     bctx.beginPath();
     bctx.arc(cx, cy, radius * 0.36, 0, Math.PI * 2);
-    bctx.fillStyle = '#f4f4f0';
+    bctx.fillStyle = '#f5f1e8';
     bctx.fill();
   })();
 
@@ -625,7 +625,7 @@
       document.getElementById('emDetailDesc').textContent = em.desc;
       document.getElementById('emCn').textContent = em.cn;
       document.getElementById('emWest').textContent = em.west;
-      document.body.style.backgroundColor = em.color === '#F4F4F0' ? '#f4f4f0' : 'color-mix(in srgb, ' + em.color + ' 10%, #f4f4f0)';
+      document.body.style.backgroundColor = em.color === '#F4F4F0' ? '#f5f1e8' : 'color-mix(in srgb, ' + em.color + ' 10%, #f5f1e8)';
       document.documentElement.style.setProperty('--accent', em.color === '#F4F4F0' ? '#141416' : em.color);
     });
     emotionGrid.appendChild(card);
@@ -781,6 +781,85 @@
     caseGrid.appendChild(card);
   });
 
+  // ===== 07 ZINE ACTION ARCHIVE (LOCALSTORAGE) =====
+  const ARCHIVE_KEY = 'color-atlas-action-archive-v1';
+  const archiveTasks = [
+    { id: 'oklch-btn', title: '用 OKLCH 核对一组多色状态标签或按钮', sub: '把明度 L 锁定在同一水平线，避免黄色过刺眼、蓝色发黑。' },
+    { id: 'gray-xray', title: '把正在做的界面截图转成灰度检查层级', sub: '拿掉色相后如果重点看不清，说明明暗对比不够。' },
+    { id: 'ratio-603010', title: '新页面先定 60% 底色、30% 辅色、10% 点缀色', sub: '让高饱和主色只占 10% 面积，视线立刻有落点。' },
+    { id: 'contrast-aa', title: '核查正文与主按钮的 WCAG >= 4.5:1 / APCA Lc >= 60', sub: '浅色卡片上少用浅灰小字，可读性优先于装饰感。' },
+    { id: 'trad-swap', title: '挑一个中国传统矿物色替换默认系统色', sub: '例如用蟹壳青做深灰底，或用朱砂替代刺眼的纯红 #FF0000。' },
+    { id: 'share-card', title: '在第三章生成并保存一张 60-30-10 截图分享卡', sub: '把配好的 CSS 变量直接存进自己的组件库。' }
+  ];
+
+  const archiveListEl = document.getElementById('actionArchiveList');
+  const archiveCountEl = document.getElementById('archiveCount');
+  const archiveBarFillEl = document.getElementById('archiveBarFill');
+  const archiveResetBtn = document.getElementById('archiveResetBtn');
+
+  function loadArchiveState() {
+    try {
+      const raw = window.localStorage.getItem(ARCHIVE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveArchiveState(state) {
+    try {
+      window.localStorage.setItem(ARCHIVE_KEY, JSON.stringify(state));
+    } catch (e) {
+      // Ignore storage quota / private mode errors
+    }
+  }
+
+  if (archiveListEl) {
+    let archiveState = loadArchiveState();
+
+    function updateArchiveProgress() {
+      const done = archiveTasks.filter(function (t) { return !!archiveState[t.id]; }).length;
+      if (archiveCountEl) archiveCountEl.textContent = done + ' / ' + archiveTasks.length + ' 已归档';
+      if (archiveBarFillEl) archiveBarFillEl.style.width = Math.round((done / archiveTasks.length) * 100) + '%';
+    }
+
+    function renderArchiveList() {
+      archiveListEl.innerHTML = '';
+      archiveTasks.forEach(function (task) {
+        const checked = !!archiveState[task.id];
+        const li = document.createElement('li');
+        li.className = 'archive-item' + (checked ? ' is-done' : '');
+        li.innerHTML =
+          '<label class="archive-label">' +
+            '<input type="checkbox" class="archive-checkbox"' + (checked ? ' checked' : '') + '>' +
+            '<span class="archive-text">' +
+              '<span class="archive-title">' + task.title + '</span>' +
+              '<span class="archive-sub">' + task.sub + '</span>' +
+            '</span>' +
+          '</label>';
+        const cb = li.querySelector('.archive-checkbox');
+        cb.addEventListener('change', function () {
+          archiveState[task.id] = cb.checked;
+          li.classList.toggle('is-done', cb.checked);
+          saveArchiveState(archiveState);
+          updateArchiveProgress();
+        });
+        archiveListEl.appendChild(li);
+      });
+      updateArchiveProgress();
+    }
+
+    if (archiveResetBtn) {
+      archiveResetBtn.addEventListener('click', function () {
+        archiveState = {};
+        saveArchiveState(archiveState);
+        renderArchiveList();
+      });
+    }
+
+    renderArchiveList();
+  }
+
   // ===== SCROLL REVEAL & NAV =====
   const observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
@@ -808,13 +887,13 @@
     navToggle.addEventListener('click', function () {
       const open = navLinksEl.classList.toggle('is-open');
       navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      navToggle.textContent = open ? '关闭' : '章节';
+      navToggle.textContent = open ? '关闭' : '目录';
     });
     navLinksEl.addEventListener('click', function (event) {
       if (event.target.closest('a')) {
         navLinksEl.classList.remove('is-open');
         navToggle.setAttribute('aria-expanded', 'false');
-        navToggle.textContent = '章节';
+        navToggle.textContent = '目录';
       }
     });
   }
