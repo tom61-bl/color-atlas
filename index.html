@@ -3,47 +3,64 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>色彩志 · Color Atlas — 互动色彩美学科普</title>
-<meta name="description" content="色彩志：从加色、减色到中国传统色。六个章节，色轮、情感和可以核对出处的用色例子。">
-<meta property="og:title" content="色彩志 · Color Atlas">
-<meta property="og:description" content="互动色彩美学科普杂志">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e63946'/%3E%3Cstop offset='0.5' stop-color='%23f4a261'/%3E%3Cstop offset='1' stop-color='%23264653'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' fill='url(%23g)'/%3E%3C/svg%3E">
+<title>色彩志 · Color Atlas | Visual Atlas 02</title>
+<meta name="description" content="色彩志（Visual Atlas 02）：用交互实验拆解加色减色、OKLCH 感知亮度、色轮配色上墙、情绪心理、中国传统色与名画用色。">
+<meta property="og:title" content="色彩志 · Color Atlas | Visual Atlas 02">
+<meta property="og:description" content="为什么 HSL 亮度 50% 的黄色白字会翻车？打开即玩的互动色彩实验室。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c83e2b'/%3E%3Cstop offset='0.5' stop-color='%23e9b84a'/%3E%3Cstop offset='1' stop-color='%231d4e68'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='6' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-inner">
-    <a href="#cover" class="nav-logo">色彩志</a>
-    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">章节</button>
-    <div class="nav-links" id="navLinks">
-      <a href="#what" data-nav="what">色彩是什么</a>
-      <a href="#hsl" data-nav="hsl">三要素</a>
-      <a href="#wheel" data-nav="wheel">色轮</a>
-      <a href="#emotion" data-nav="emotion">情感</a>
-      <a href="#traditional" data-nav="traditional">传统色</a>
-      <a href="#cases" data-nav="cases">案例</a>
+<!-- UNIFIED 5-PART SERIES BAR + CHAPTER NAV -->
+<header class="site-header">
+  <div class="series-bar" aria-label="Visual Atlas 系列期刊">
+    <div class="series-inner">
+      <a class="series-brand" href="https://tom61-bl.github.io/visual-atlas/" rel="noreferrer">Visual Atlas</a>
+      <nav class="series-links" aria-label="五部曲导航">
+        <a href="https://tom61-bl.github.io/visual-atlas/manifesto/" rel="noreferrer">00 宣言</a>
+        <a href="https://tom61-bl.github.io/font-magazine-v1/" rel="noreferrer">01 字</a>
+        <a href="#cover" class="is-current" aria-current="page">02 色</a>
+        <a href="https://tom61-bl.github.io/light-shadow/" rel="noreferrer">03 光</a>
+        <a href="https://tom61-bl.github.io/brand-aesthetics-deconstruction/" rel="noreferrer">04 品牌</a>
+      </nav>
     </div>
   </div>
-</nav>
+  <nav class="chapter-nav" aria-label="本章导航">
+    <div class="nav-inner">
+      <a href="#cover" class="nav-logo">色彩志</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">章节</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#what" data-nav="what">01 光与墨</a>
+        <a href="#hsl" data-nav="hsl">02 OKLCH 翻车现场</a>
+        <a href="#wheel" data-nav="wheel">03 配色上墙</a>
+        <a href="#emotion" data-nav="emotion">04 情绪</a>
+        <a href="#traditional" data-nav="traditional">05 传统色</a>
+        <a href="#cases" data-nav="cases">06 名画拆解</a>
+      </div>
+    </div>
+  </nav>
+</header>
 
 <!-- 00 COVER -->
 <section id="cover">
   <div class="section-inner">
-    <div class="section-num">VOL.01 · 2026</div>
+    <div class="cover-issue">VISUAL ATLAS · ISSUE 02</div>
     <h1 class="section-title">色彩志</h1>
-    <div class="cover-sub">COLOR ATLAS · 互动色彩美学科普</div>
-    <div class="cover-wheel"></div>
-    <p style="color:rgb(245 243 238 / 0.5);font-size:14px;max-width:480px;margin:0 auto;line-height:1.9;">
-      从一束光到一抹朱砂，色彩是视觉最直接的语言。<br>
-      翻开这本杂志，用六个章节重新认识颜色。
+    <p class="cover-lead">
+      屏幕调色看着挺亮，打印出来脏成一团；同样 50% 亮度的按钮，蓝底白字清晰，黄底白字直接报废。<br>
+      六组实时色度实验，把配色从玄学变成眼睛和数学都服气的直觉。
     </p>
+    <div class="cover-wheel" aria-hidden="true"></div>
+    <div class="cover-actions">
+      <a href="#oklch-lab" class="btn-primary">直奔 OKLCH 翻车现场</a>
+      <a href="#wall-lab" class="btn-ghost">试玩配色一键上墙</a>
+    </div>
   </div>
-  <div class="cover-scroll">向下滚动 ↓</div>
+  <div class="cover-scroll" aria-hidden="true">向下翻页 ↓</div>
 </section>
 
 <!-- 01 WHAT IS COLOR -->
@@ -51,169 +68,327 @@
   <div class="section-inner">
     <div class="reveal">
       <div class="section-num">CHAPTER 01</div>
-      <h2 class="section-title">色彩是什么</h2>
-      <div class="section-subtitle">What is Color</div>
+      <h2 class="section-title">为什么屏幕越叠越亮，油墨越叠越黑</h2>
+      <div class="section-subtitle">Additive RGB vs Subtractive CMY</div>
       <p class="section-desc">
-        色彩不是物体本身的属性，而是光与眼睛和大脑共同制造的幻觉。
-        牛顿用三棱镜把白光拆成七色，证明了颜色来自光的波长。
-        在屏幕上，所有颜色都由红、绿、蓝三束光混合而成——这就是加色法。
+        物体本身没有颜色，颜色是特定波长的光撞进视网膜后，大脑翻译出的信号。
+        屏幕主动发光，红绿蓝三束光叠在一起走向纯白；纸张只负责反射，青品黄油墨每多盖一层就多吃掉一段光谱，叠到最后发黑发脏。
       </p>
     </div>
     <div class="mixer-container reveal">
       <div class="mixer-preview" id="rgbPreview">
-        <span class="mixer-preview-val" id="rgbHex">#808080</span>
+        <div class="mixer-readout">
+          <span class="mixer-preview-val" id="rgbHex">#808080</span>
+          <span class="mixer-preview-sub" id="rgbLuma">CIE L* 53.6</span>
+        </div>
       </div>
       <div>
+        <div class="lab-kicker">屏幕加色 · RGB 发光</div>
         <div class="slider-group">
-          <div class="slider-label"><span>红 · Red</span><span id="rVal">128</span></div>
-          <input type="range" class="slider-track slider-r" id="rSlider" min="0" max="255" value="128">
+          <div class="slider-label"><span>红 Red</span><span id="rVal">128</span></div>
+          <input type="range" class="slider-track slider-r" id="rSlider" min="0" max="255" value="128" aria-label="红色通道">
         </div>
         <div class="slider-group">
-          <div class="slider-label"><span>绿 · Green</span><span id="gVal">128</span></div>
-          <input type="range" class="slider-track slider-g" id="gSlider" min="0" max="255" value="128">
+          <div class="slider-label"><span>绿 Green</span><span id="gVal">128</span></div>
+          <input type="range" class="slider-track slider-g" id="gSlider" min="0" max="255" value="128" aria-label="绿色通道">
         </div>
         <div class="slider-group">
-          <div class="slider-label"><span>蓝 · Blue</span><span id="bVal">128</span></div>
-          <input type="range" class="slider-track slider-b" id="bSlider" min="0" max="255" value="128">
+          <div class="slider-label"><span>蓝 Blue</span><span id="bVal">128</span></div>
+          <input type="range" class="slider-track slider-b" id="bSlider" min="0" max="255" value="128" aria-label="蓝色通道">
         </div>
-        <p style="font-size:13px;color:var(--text-faint);margin-top:16px;line-height:1.8;">
-          拖动三个滑块，观察红、绿、蓝光如何混合出千万种颜色。<br>
-          当三者都是 255 时得到白光；都是 0 时得到黑色。这是屏幕上的加色法。
+        <p class="lab-note">
+          三滑块拉满 255 得到白光，全归 0 得到黑屏。你看到的每个像素都在做这道加法题。
         </p>
       </div>
     </div>
-    <div class="mixer-container reveal" style="margin-top:64px;">
+
+    <div class="mixer-container reveal" style="margin-top:56px;">
       <div class="mixer-preview" id="cmyPreview">
-        <span class="mixer-preview-val" id="cmyHex">#FFFFFF</span>
+        <div class="mixer-readout">
+          <span class="mixer-preview-val" id="cmyHex">#FFFFFF</span>
+          <span class="mixer-preview-sub" id="cmyLuma">CIE L* 100.0</span>
+        </div>
       </div>
       <div>
-        <div class="section-num">同一章 · 减色</div>
-        <h3 class="section-title" style="font-size:clamp(28px,4vw,40px);">油墨是把光减掉</h3>
-        <p class="section-desc">
-          纸是白的，油墨吸收一部分光。青（Cyan）吃掉红光，品红（Magenta）吃掉绿光，黄（Yellow）吃掉蓝光。
-          印刷上的颜色越叠越暗，和屏幕上的光越加越亮正好相反。下面是屏幕上的模拟，不是真正的油墨。
+        <div class="lab-kicker">印刷减色模拟 · CMY 吸光</div>
+        <h3 class="sub-heading">油墨负责把光吃掉</h3>
+        <p class="lab-note" style="margin-bottom:24px;">
+          白纸反射全光谱。青墨吞红光，品红吞绿光，黄墨吞蓝光。下面用屏幕反演油墨叠印，拉满三个滑块就能体会印刷变暗的根源。
         </p>
         <div class="slider-group">
-          <div class="slider-label"><span>青 · Cyan</span><span id="cVal">0</span></div>
-          <input type="range" class="slider-track" id="cSlider" min="0" max="255" value="0" style="background:linear-gradient(to right,#fff,#00ffff);">
+          <div class="slider-label"><span>青 Cyan</span><span id="cVal">0</span></div>
+          <input type="range" class="slider-track slider-c" id="cSlider" min="0" max="255" value="0" aria-label="青色油墨">
         </div>
         <div class="slider-group">
-          <div class="slider-label"><span>品红 · Magenta</span><span id="mVal">0</span></div>
-          <input type="range" class="slider-track" id="mSlider" min="0" max="255" value="0" style="background:linear-gradient(to right,#fff,#ff00ff);">
+          <div class="slider-label"><span>品红 Magenta</span><span id="mVal">0</span></div>
+          <input type="range" class="slider-track slider-m" id="mSlider" min="0" max="255" value="0" aria-label="品红油墨">
         </div>
         <div class="slider-group">
-          <div class="slider-label"><span>黄 · Yellow</span><span id="yVal">0</span></div>
-          <input type="range" class="slider-track" id="ySlider" min="0" max="255" value="0" style="background:linear-gradient(to right,#fff,#ffff00);">
+          <div class="slider-label"><span>黄 Yellow</span><span id="yVal">0</span></div>
+          <input type="range" class="slider-track slider-y" id="ySlider" min="0" max="255" value="0" aria-label="黄色油墨">
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 02 HSL -->
-<section id="hsl" style="background:var(--bg-alt);">
+<!-- 02 OKLCH VS HSL + THREE ELEMENTS -->
+<section id="hsl" class="section-alt">
   <div class="section-inner">
     <div class="reveal">
       <div class="section-num">CHAPTER 02</div>
-      <h2 class="section-title">色彩三要素</h2>
-      <div class="section-subtitle">Hue · Saturation · Lightness</div>
+      <h2 class="section-title">同样的亮度值，为什么黄色刺眼、蓝色发黑</h2>
+      <div class="section-subtitle">Perceptual Lightness · OKLCH vs HSL</div>
       <p class="section-desc">
-        任何一种颜色都可以用三个维度描述：色相（Hue）决定它是红还是蓝，
-        饱和度（Saturation）决定它鲜艳还是灰暗，明度（Lightness）决定它亮还是暗。
-        理解了 HSL，你就掌握了调色的底层逻辑。
+        设计师做多色标签或按钮时最常踩的坑：把红、黄、绿、蓝、紫全设成 HSL 亮度 50%，以为视觉一样重。
+        人眼视锥细胞对黄绿光极度敏感、对蓝光迟钝，导致 HSL 的数值亮度完全骗人。下面直接看翻车现场。
       </p>
     </div>
-    <div class="hsl-container reveal">
+
+    <!-- HERO LAB 1: OKLCH VS HSL PERCEPTUAL CRASH -->
+    <div class="lab-panel oklch-lab reveal" id="oklch-lab">
+      <div class="lab-header">
+        <div>
+          <h3 class="lab-title">OKLCH vs HSL 感知亮度翻车现场</h3>
+          <p class="lab-sub" id="oklchStatusText">
+            当前处于 HSL 模式（全员 L = 50%）：黄底与绿底白字对比度跌破 2:1，彻底失明。
+          </p>
+        </div>
+        <div class="lab-controls-inline">
+          <button type="button" class="btn-oklch-toggle" id="oklchModeBtn" aria-pressed="false">
+            一键切到 OKLCH 拉平感知亮度
+          </button>
+          <button type="button" class="btn-xray" id="xrayGrayBtn" aria-pressed="false">
+            去色验真
+          </button>
+        </div>
+      </div>
+
+      <div class="delta-banner" id="oklchDeltaBanner">
+        <span class="delta-badge is-fail" id="oklchDeltaBadge">明暗极差 ΔL* = 53.0</span>
+        <span class="delta-note" id="oklchDeltaNote">5 个色块标称亮度完全一致，人眼实际看到的是从强光到深暗的断层。</span>
+      </div>
+
+      <div class="oklch-grid" id="oklchGrid" role="list" aria-label="五色感知亮度对照"></div>
+
+      <div class="oklch-sliders" id="oklchSlidersWrap">
+        <div class="slider-group compact">
+          <div class="slider-label">
+            <span>OKLCH 感知明度 L</span>
+            <span id="oklchLVal">0.54</span>
+          </div>
+          <input type="range" class="slider-track slider-neutral" id="oklchLSlider" min="0.34" max="0.84" step="0.01" value="0.54" aria-label="OKLCH 感知明度">
+        </div>
+        <div class="slider-group compact">
+          <div class="slider-label">
+            <span>OKLCH 彩度 Chroma C</span>
+            <span id="oklchCVal">0.16</span>
+          </div>
+          <input type="range" class="slider-track slider-chroma" id="oklchCSlider" min="0.04" max="0.26" step="0.005" value="0.16" aria-label="OKLCH 彩度">
+        </div>
+      </div>
+      <p class="lab-footnote">
+        数学管线：sRGB (IEC 61966-2-1) ⇄ Linear sRGB ⇄ OKLab (Björn Ottosson) ⇄ OKLCH，超出色域时沿恒定明度与色相二分收缩彩度。对比度同步计算 WCAG 2.1 与 APCA-W3 Lc。
+      </p>
+    </div>
+
+    <!-- COMPACT HSL SANDBOX -->
+    <div class="hsl-container reveal" style="margin-top:48px;">
       <div>
-        <div class="hsl-bigcolor" id="hslPreview"></div>
+        <div class="hsl-bigcolor" id="hslPreview">
+          <span class="hsl-sample-text" id="hslSampleText">Aa 白字可读性实时检测</span>
+        </div>
         <div class="hsl-values">
           <div class="hsl-value-box"><div class="label">HEX</div><div class="value" id="hslHex">#4A90D9</div></div>
-          <div class="hsl-value-box"><div class="label">RGB</div><div class="value" id="hslRgb">74,144,217</div></div>
-          <div class="hsl-value-box"><div class="label">HSL</div><div class="value" id="hslHsl">210,65%,57%</div></div>
+          <div class="hsl-value-box"><div class="label">OKLCH</div><div class="value" id="hslOklch">0.64 0.13 248</div></div>
+          <div class="hsl-value-box"><div class="label">CIE L* / WCAG</div><div class="value" id="hslWcag">58.2 / 3.4:1</div></div>
         </div>
       </div>
       <div>
+        <div class="lab-kicker">单色三要素细调</div>
         <div class="slider-group">
-          <div class="slider-label"><span>色相 · Hue</span><span id="hVal">210°</span></div>
-          <input type="range" class="slider-track" id="hSlider" min="0" max="360" value="210"
-            style="background:linear-gradient(to right,#ff0000,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000);">
+          <div class="slider-label"><span>色相 Hue</span><span id="hVal">210°</span></div>
+          <input type="range" class="slider-track slider-hue" id="hSlider" min="0" max="360" value="210" aria-label="色相">
         </div>
         <div class="slider-group">
-          <div class="slider-label"><span>饱和度 · Saturation</span><span id="sVal">65%</span></div>
-          <input type="range" class="slider-track" id="sSlider" min="0" max="100" value="65">
+          <div class="slider-label"><span>饱和度 Saturation</span><span id="sVal">65%</span></div>
+          <input type="range" class="slider-track slider-neutral" id="sSlider" min="0" max="100" value="65" aria-label="饱和度">
         </div>
         <div class="slider-group">
-          <div class="slider-label"><span>明度 · Lightness</span><span id="lVal">57%</span></div>
-          <input type="range" class="slider-track" id="lSlider" min="0" max="100" value="57">
+          <div class="slider-label"><span>明度 Lightness</span><span id="lVal">57%</span></div>
+          <input type="range" class="slider-track slider-neutral" id="lSlider" min="0" max="100" value="57" aria-label="明度">
         </div>
-        <p style="font-size:13px;color:var(--text-faint);margin-top:16px;line-height:1.8;">
-          试试把饱和度降到 0%——所有颜色都变成灰色。<br>
-          把明度调到 0% 就是黑色，100% 就是白色。
+        <p class="lab-note">
+          固定明度 57% 只拖色相滑块，盯住右侧 CIE L* 读数：哪怕你没碰明度，真实感知亮度也在剧烈跳动。
         </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 03 COLOR WHEEL -->
+<!-- 03 COLOR WHEEL + LIVE WALL PREVIEW -->
 <section id="wheel">
   <div class="section-inner">
     <div class="reveal">
       <div class="section-num">CHAPTER 03</div>
-      <h2 class="section-title">色轮与和谐</h2>
-      <div class="section-subtitle">Color Wheel & Harmony</div>
+      <h2 class="section-title">色板看着挺高级，上墙就变土？</h2>
+      <div class="section-subtitle">Color Wheel &amp; Live 60-30-10 Wall</div>
       <p class="section-desc">
-        色轮是色彩搭配的地图。选定一个基色后，按照固定角度在色轮上找搭档，
-        就能得到和谐的配色方案。互补色对比强烈，邻近色柔和统一，三角色活泼均衡。
+        五块等大的色卡摆在一起总能凑合，真正决定生死的是面积比例与真实载体。
+        在色轮里选好基色，下面直接把 60% 底色、30% 辅色、10% 点缀色铺到海报、咖啡杯和手机界面上验货。
       </p>
     </div>
+
     <div class="wheel-container reveal">
-      <canvas id="colorWheel" width="320" height="320"></canvas>
+      <div class="wheel-stage">
+        <canvas id="colorWheel" width="300" height="300" aria-label="交互色轮，点击或拖动选择基色"></canvas>
+        <div class="wheel-caption" id="wheelHueReadout">基色 210° · 点击或拖动色环</div>
+      </div>
       <div>
-        <div class="harmony-tabs" id="harmonyTabs">
-          <button class="harmony-tab active" data-harmony="complementary">互补色</button>
-          <button class="harmony-tab" data-harmony="analogous">邻近色</button>
-          <button class="harmony-tab" data-harmony="triadic">三角色</button>
-          <button class="harmony-tab" data-harmony="split">分裂互补</button>
-          <button class="harmony-tab" data-harmony="tetradic">四角色</button>
+        <div class="harmony-tabs" id="harmonyTabs" role="tablist" aria-label="和谐配色模式">
+          <button type="button" class="harmony-tab active" data-harmony="complementary">互补色</button>
+          <button type="button" class="harmony-tab" data-harmony="analogous">邻近色</button>
+          <button type="button" class="harmony-tab" data-harmony="triadic">三角色</button>
+          <button type="button" class="harmony-tab" data-harmony="split">分裂互补</button>
+          <button type="button" class="harmony-tab" data-harmony="tetradic">四角色</button>
         </div>
         <div class="harmony-result" id="harmonyResult"></div>
-        <p style="font-size:13px;color:var(--text-faint);line-height:1.8;">
-          点击色轮选择基色，切换上方标签查看不同和谐配色。<br>
-          点击色块可复制 HEX 色值。
-        </p>
+        <div class="preset-strip">
+          <span class="preset-label">快速载入灵感：</span>
+          <button type="button" class="preset-chip" data-preset="cinnabar">故宫朱砂</button>
+          <button type="button" class="preset-chip" data-preset="song">宋瓷天青</button>
+          <button type="button" class="preset-chip" data-preset="bauhaus">包豪斯展</button>
+          <button type="button" class="preset-chip" data-preset="matcha">京都宇治</button>
+        </div>
+        <p class="lab-note">点击任意色块复制 HEX，下方三套实物载体同步刷新。</p>
+      </div>
+    </div>
+
+    <!-- HERO LAB 2: 配色一键上墙 -->
+    <div class="lab-panel wall-lab reveal" id="wall-lab">
+      <div class="lab-header">
+        <div>
+          <h3 class="lab-title">配色一键上墙 · 60-30-10 实战验货</h3>
+          <div class="wall-ratio-bar" id="wallRatioBar" aria-label="60-30-10 面积比例条">
+            <span class="ratio-seg seg-60" id="ratioSeg60">60% 底</span>
+            <span class="ratio-seg seg-30" id="ratioSeg30">30% 辅</span>
+            <span class="ratio-seg seg-10" id="ratioSeg10">10% 亮</span>
+          </div>
+        </div>
+        <div class="lab-controls-inline">
+          <button type="button" class="btn-wall-ctrl" id="wallSwapBtn">轮换 60/30/10 角色</button>
+          <button type="button" class="btn-wall-ctrl" id="wallDarkBtn" aria-pressed="false">切深色底</button>
+          <button type="button" class="btn-share-open" id="openShareCardBtn">截图分享卡模式</button>
+        </div>
+      </div>
+
+      <div class="wall-contrast-strip" id="wallContrastStrip">
+        <span class="contrast-pill" id="wallContrastMain">正文对比 WCAG 12.4:1 · AAA</span>
+        <span class="contrast-pill" id="wallContrastBtn">按钮对比 WCAG 5.2:1 · AA</span>
+        <span class="contrast-pill" id="wallHexSummary">#F4F4F0 / #2C5F7A / #D96B43</span>
+      </div>
+
+      <div class="wall-carriers" id="wallCarriers">
+        <!-- 1. 艺术展海报 -->
+        <article class="carrier-card">
+          <div class="carrier-label">① 艺术展海报 · Poster</div>
+          <div class="mockup-poster" aria-label="艺术展海报实时预览">
+            <div class="poster-top">
+              <span>ISSUE 02 / 2026</span>
+              <span>HALL B</span>
+            </div>
+            <svg class="poster-art" viewBox="0 0 240 160" role="img" aria-label="海报几何构图">
+              <rect x="0" y="0" width="240" height="160" fill="var(--wall-60)" />
+              <circle cx="96" cy="84" r="56" fill="var(--wall-30)" />
+              <path d="M128 28 L212 28 L212 132 L128 132 Z" fill="var(--wall-30)" opacity="0.28" />
+              <circle cx="164" cy="64" r="24" fill="var(--wall-10)" />
+              <line x1="24" y1="138" x2="216" y2="138" stroke="var(--wall-ink)" stroke-width="1.5" opacity="0.4" />
+            </svg>
+            <div class="poster-title">光与色度展</div>
+            <div class="poster-meta">
+              <span>CHROMATIC LAB</span>
+              <span class="poster-tag">免费入场</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. 精品咖啡杯包装 -->
+        <article class="carrier-card">
+          <div class="carrier-label">② 精品咖啡杯 · Coffee Cup</div>
+          <div class="mockup-coffee" aria-label="精品咖啡杯实时预览">
+            <svg class="coffee-svg" viewBox="0 0 220 250" role="img" aria-label="咖啡杯包装配色预览">
+              <ellipse cx="110" cy="232" rx="56" ry="9" fill="rgba(20,20,22,0.14)" />
+              <!-- Lid -->
+              <path d="M52 54 C52 44, 168 44, 168 54 L173 66 L47 66 Z" fill="#FAFAFA" stroke="rgba(20,20,22,0.18)" stroke-width="1.5" />
+              <rect x="44" y="64" width="132" height="12" rx="4" fill="#F2F2EE" stroke="rgba(20,20,22,0.18)" stroke-width="1.5" />
+              <!-- Cup body (60%) -->
+              <path d="M56 76 L164 76 L149 224 C148 229, 72 229, 71 224 Z" fill="var(--wall-60)" stroke="rgba(20,20,22,0.16)" stroke-width="1.5" />
+              <!-- Sleeve (30%) -->
+              <path d="M59 112 L161 112 L154 184 L66 184 Z" fill="var(--wall-30)" />
+              <!-- Accent seal (10%) -->
+              <circle cx="110" cy="144" r="18" fill="var(--wall-10)" />
+              <text x="110" y="149" text-anchor="middle" font-size="11" font-weight="700" font-family="Space Grotesk, sans-serif" fill="var(--wall-on-10)">02</text>
+              <text x="110" y="175" text-anchor="middle" font-size="8.5" letter-spacing="1.6" font-family="JetBrains Mono, monospace" fill="var(--wall-on-30)">ATLAS ROAST</text>
+              <!-- Cup highlight -->
+              <path d="M68 82 L78 218" stroke="rgba(255,255,255,0.28)" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </div>
+        </article>
+
+        <!-- 3. 移动 App UI 卡片 -->
+        <article class="carrier-card">
+          <div class="carrier-label">③ 移动 App 界面 · Mobile UI</div>
+          <div class="mockup-app" aria-label="移动 App 界面实时预览">
+            <div class="app-bar">
+              <span class="app-dot"></span>
+              <span>每日色度记录</span>
+              <span class="app-pill">LIVE</span>
+            </div>
+            <div class="app-hero-card">
+              <div class="app-hero-kicker">今日配色健康度</div>
+              <div class="app-hero-num" id="appContrastScore">94%</div>
+              <div class="app-progress"><span class="app-progress-fill"></span></div>
+            </div>
+            <div class="app-row">
+              <div>
+                <div class="app-row-title">高对比度主按钮</div>
+                <div class="app-row-sub">10% 面积拉走第一视线</div>
+              </div>
+              <span class="app-cta">立即应用</span>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </div>
 </section>
 
 <!-- 04 EMOTION -->
-<section id="emotion" style="background:var(--bg-alt);">
+<section id="emotion" class="section-alt">
   <div class="section-inner">
     <div class="reveal">
       <div class="section-num">CHAPTER 04</div>
-      <h2 class="section-title">色彩与情感</h2>
-      <div class="section-subtitle">Color & Emotion</div>
+      <h2 class="section-title">颜色先动情绪，再讲道理</h2>
+      <div class="section-subtitle">Color &amp; Emotion</div>
       <p class="section-desc">
-        颜色能直接触发情绪。红色让人心跳加速，蓝色让人平静放松。
-        但色彩的寓意不是普世的——同一种颜色，在东方和西方可能有截然不同的文化含义。
-        点击下方色块，感受色彩的情绪力量。
+        红灯让你脚踩刹车，深蓝让你安静下来，生理反应比理性判断快半秒。
+        但文化会把同一波长翻译成相反的符号。点开下方色块，整页氛围随之切换。
       </p>
     </div>
     <div class="emotion-grid reveal" id="emotionGrid"></div>
     <div class="emotion-detail reveal" id="emotionDetail">
       <div>
-        <h3 id="emDetailName">红色 · Red</h3>
-        <p id="emDetailDesc">红色是可见光中波长最长的颜色，能直接刺激神经系统，使心跳加速、血压升高。它是火焰和血液的颜色，象征生命、热情和力量。</p>
+        <h3 id="emDetailName">红色 · RED</h3>
+        <p id="emDetailDesc">可见光里波长最长，直接刺激交感神经，让心率与警觉度抬升。火焰与血液的本色，天然带着紧迫感与生命力。</p>
       </div>
-      <div>
-        <div style="margin-bottom:12px;">
-          <span class="culture-tag" style="background:#e6394620;color:#e63946;">中国</span>
-          <span id="emCn">吉祥、喜庆、繁荣、驱邪</span>
+      <div class="culture-list">
+        <div class="culture-item">
+          <span class="culture-tag" style="background:#c83e2b20;color:#c83e2b;">中国语境</span>
+          <span id="emCn">喜庆、吉庆、印泥、驱邪</span>
         </div>
-        <div>
-          <span class="culture-tag" style="background:#1a1a1a10;color:var(--text-soft);">西方</span>
-          <span id="emWest">危险、激情、爱情、警告</span>
+        <div class="culture-item">
+          <span class="culture-tag" style="background:#14141612;color:var(--text-soft);">西方语境</span>
+          <span id="emWest">警报、危险、炽爱、停步</span>
         </div>
       </div>
     </div>
@@ -225,40 +400,87 @@
   <div class="section-inner">
     <div class="reveal">
       <div class="section-num">CHAPTER 05</div>
-      <h2 class="section-title">中国传统色</h2>
+      <h2 class="section-title">中国传统色：用矿物与节气命名</h2>
       <div class="section-subtitle">Traditional Chinese Colors</div>
       <p class="section-desc">
-        中国人对颜色的命名，本身就是一首诗。朱砂、石青、藤黄、月白、黛蓝……
-        每一个名字背后都有矿物、植物或自然意象的出处。这些颜色从敦煌壁画到故宫建筑，
-        从宋词到青花瓷，构成了独属于东方的色彩美学。
+        古人给颜色起名靠实物出处：硫化汞磨出朱砂，蓝铜矿研出石青，海藤树脂凝成藤黄。
+        点击色卡复制色值，或直接点「送去上墙」看古色怎么撑起现代海报和界面。
       </p>
     </div>
     <div class="traditional-grid reveal" id="traditionalGrid"></div>
   </div>
 </section>
 
-  <!-- 06 CASE STUDIES -->
-  <section id="cases" style="background:var(--bg-alt);">
-    <div class="section-inner">
-      <div class="reveal">
-        <div class="section-num">CHAPTER 06</div>
-        <h2 class="section-title">大师如何用色</h2>
-        <div class="section-subtitle">Color in Masterpieces</div>
-        <p class="section-desc">
-          色彩理论不只是公式。从梵高的星空到千里江山，从维米尔的少女到自己画的色块示意，
-          真正的用色懂得在规则之内创造情感。以下六个例子，拆解它们为什么这样搭。
-        </p>
-      </div>
-      <div class="case-grid reveal" id="caseGrid"></div>
+<!-- 06 CASE STUDIES -->
+<section id="cases" class="section-alt">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-num">CHAPTER 06</div>
+      <h2 class="section-title">大师如何控色</h2>
+      <div class="section-subtitle">Color in Masterpieces</div>
+      <p class="section-desc">
+        规则只管底线，比例与克制才出情绪。六组可核对出处的作品与示意图，拆解高明用色到底省掉了什么、放大了什么。
+      </p>
     </div>
-  </section>
+    <div class="case-grid reveal" id="caseGrid"></div>
+  </div>
+</section>
+
+<!-- SHARE CARD MODAL -->
+<div class="share-modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareCardTitle" hidden>
+  <div class="share-backdrop" id="shareBackdrop"></div>
+  <div class="share-dialog">
+    <div class="share-toolbar">
+      <span id="shareCardTitle">截图分享卡 · 建议直接框选下方卡片截图</span>
+      <div class="share-toolbar-actions">
+        <button type="button" class="btn-wall-ctrl" id="copyCssVarsBtn">复制 CSS 变量</button>
+        <button type="button" class="btn-wall-ctrl" id="closeShareCardBtn">关闭 (Esc)</button>
+      </div>
+    </div>
+    <div class="share-card-canvas" id="shareCardCanvas">
+      <div class="share-card-head">
+        <div>
+          <div class="share-card-eyebrow">VISUAL ATLAS 02 · 色彩志</div>
+          <div class="share-card-heading" id="shareCardName">自定义 60-30-10 配色方案</div>
+        </div>
+        <div class="share-card-badge" id="shareCardBadge">WCAG AA PASS</div>
+      </div>
+      <div class="share-swatches" id="shareSwatches"></div>
+      <div class="share-mini-preview">
+        <div class="share-mini-poster">
+          <span class="mini-tag">60% 底色</span>
+          <strong>光与色度</strong>
+          <span class="mini-cta">10% 点缀</span>
+        </div>
+        <div class="share-mini-stats" id="shareMiniStats"></div>
+      </div>
+      <div class="share-card-foot">
+        <span>tom61-bl.github.io/color-atlas</span>
+        <span>OKLCH 精确色度验算</span>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- FOOTER -->
 <footer>
-  <p>色彩志 · Color Atlas — 互动色彩美学科普杂志</p>
-  <p style="margin-top:8px;">同一套杂志 · <a href="https://tom61-bl.github.io/light-shadow/">光影志</a> · <a href="https://tom61-bl.github.io/font-magazine-v1/">字体志</a></p>
-  <p style="margin-top:12px;"><a href="https://github.com/tom61-bl/color-atlas" target="_blank" rel="noreferrer">GitHub</a></p>
+  <div class="footer-inner">
+    <p class="footer-title">色彩志 · Color Atlas · Visual Atlas 02</p>
+    <p class="footer-series">
+      <a href="https://tom61-bl.github.io/visual-atlas/manifesto/" rel="noreferrer">00 美的宣言</a> ·
+      <a href="https://tom61-bl.github.io/font-magazine-v1/" rel="noreferrer">01 字体志</a> ·
+      <strong>02 色彩志</strong> ·
+      <a href="https://tom61-bl.github.io/light-shadow/" rel="noreferrer">03 光影志</a> ·
+      <a href="https://tom61-bl.github.io/brand-aesthetics-deconstruction/" rel="noreferrer">04 品牌解构</a>
+    </p>
+    <p class="footer-meta">
+      <a href="https://github.com/tom61-bl/color-atlas" target="_blank" rel="noreferrer">GitHub 源码</a> ·
+      代码 MIT / 文本与原创图 CC BY-SA 4.0
+    </p>
+  </div>
 </footer>
 
+<script src="js/color-math.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
