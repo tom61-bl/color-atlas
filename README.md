@@ -1,8 +1,11 @@
+> **Part of the [Visual Atlas](https://github.com/tom61-bl/visual-atlas) 18-Volume Interactive Visual Aesthetics Flagship** ([Open Portal](https://tom61-bl.github.io/visual-atlas/) · [Issue 00 Manifesto](https://tom61-bl.github.io/visual-atlas/manifesto/))
+
 # 色彩志 · Color Atlas
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-打开即玩-c83e2b?style=for-the-badge)](https://tom61-bl.github.io/color-atlas/)
-[![Visual Atlas](https://img.shields.io/badge/Visual%20Atlas-Issue%2002-141416?style=for-the-badge)](https://tom61-bl.github.io/visual-atlas/)
-[![License: MIT + CC BY-SA 4.0](https://img.shields.io/badge/License-MIT%20%2B%20CC%20BY--SA%204.0-1d6f5a?style=for-the-badge)](./LICENSE)
+[![Visual Atlas](https://img.shields.io/badge/Visual%20Atlas-Issue%2002%20of%2018-141416?style=for-the-badge)](https://github.com/tom61-bl/visual-atlas)
+[![Code License: MIT](https://img.shields.io/badge/Code-MIT-1d6f5a?style=for-the-badge)](./LICENSE)
+[![Content License: CC BY-SA 4.0](https://img.shields.io/badge/Content-CC%20BY--SA%204.0-545550?style=for-the-badge)](./LICENSE-CONTENT)
 
 **中文** | **English**
 
